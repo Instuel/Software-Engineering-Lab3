@@ -1,0 +1,312 @@
+﻿2026-06-12T07:42:33.5754254Z Current runner version: '2.335.1'
+2026-06-12T07:42:33.5779529Z ##[group]Runner Image Provisioner
+2026-06-12T07:42:33.5780550Z Hosted Compute Agent
+2026-06-12T07:42:33.5781144Z Version: 20260527.539
+2026-06-12T07:42:33.5782193Z Commit: a891dd388383b896fa6ac04a82c0b75cec981078
+2026-06-12T07:42:33.5782989Z Build Date: 2026-05-27T21:39:57Z
+2026-06-12T07:42:33.5783701Z Worker ID: {6ee7be09-7a6a-4191-b6f1-de856c2ec663}
+2026-06-12T07:42:33.5784556Z Azure Region: northcentralus
+2026-06-12T07:42:33.5785160Z ##[endgroup]
+2026-06-12T07:42:33.5786987Z ##[group]Operating System
+2026-06-12T07:42:33.5787697Z Ubuntu
+2026-06-12T07:42:33.5788204Z 24.04.4
+2026-06-12T07:42:33.5788793Z LTS
+2026-06-12T07:42:33.5789311Z ##[endgroup]
+2026-06-12T07:42:33.5790208Z ##[group]Runner Image
+2026-06-12T07:42:33.5790897Z Image: ubuntu-24.04
+2026-06-12T07:42:33.5791464Z Version: 20260607.184.1
+2026-06-12T07:42:33.5793157Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260607.184/images/ubuntu/Ubuntu2404-Readme.md
+2026-06-12T07:42:33.5794776Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260607.184
+2026-06-12T07:42:33.5795861Z ##[endgroup]
+2026-06-12T07:42:33.5797096Z ##[group]GITHUB_TOKEN Permissions
+2026-06-12T07:42:33.5799276Z Contents: read
+2026-06-12T07:42:33.5799899Z Metadata: read
+2026-06-12T07:42:33.5800550Z Packages: write
+2026-06-12T07:42:33.5801158Z ##[endgroup]
+2026-06-12T07:42:33.5803546Z Secret source: Actions
+2026-06-12T07:42:33.5804648Z Prepare workflow directory
+2026-06-12T07:42:33.6313390Z Prepare all required actions
+2026-06-12T07:42:33.6369080Z Getting action download info
+2026-06-12T07:42:34.0996383Z Download action repository 'actions/checkout@v4' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-06-12T07:42:34.1784724Z Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+2026-06-12T07:42:34.7708236Z Download action repository 'docker/build-push-action@v5' (SHA:ca052bb54ab0790a636c9b5f226502c73d547a25)
+2026-06-12T07:42:35.3759146Z Complete job name: push-image
+2026-06-12T07:42:35.4656929Z ##[group]Run actions/checkout@v4
+2026-06-12T07:42:35.4658471Z with:
+2026-06-12T07:42:35.4659764Z   repository: Instuel/Software-Engineering_Lab3
+2026-06-12T07:42:35.4670943Z   token: ***
+2026-06-12T07:42:35.4672166Z   ssh-strict: true
+2026-06-12T07:42:35.4673181Z   ssh-user: git
+2026-06-12T07:42:35.4674176Z   persist-credentials: true
+2026-06-12T07:42:35.4675396Z   clean: true
+2026-06-12T07:42:35.4676409Z   sparse-checkout-cone-mode: true
+2026-06-12T07:42:35.4677623Z   fetch-depth: 1
+2026-06-12T07:42:35.4678621Z   fetch-tags: false
+2026-06-12T07:42:35.4679639Z   show-progress: true
+2026-06-12T07:42:35.4680816Z   lfs: false
+2026-06-12T07:42:35.4681911Z   submodules: false
+2026-06-12T07:42:35.4682988Z   set-safe-directory: true
+2026-06-12T07:42:35.4684466Z env:
+2026-06-12T07:42:35.4685399Z   REGISTRY: ghcr.io
+2026-06-12T07:42:35.4686508Z   PYTHON_VERSION: 3.12
+2026-06-12T07:42:35.4687563Z   NODE_VERSION: 20
+2026-06-12T07:42:35.4688516Z ##[endgroup]
+2026-06-12T07:42:35.5834477Z Syncing repository: Instuel/Software-Engineering_Lab3
+2026-06-12T07:42:35.5838337Z ##[group]Getting Git version info
+2026-06-12T07:42:35.5841466Z Working directory is '/home/runner/work/Software-Engineering_Lab3/Software-Engineering_Lab3'
+2026-06-12T07:42:35.5844994Z [command]/usr/bin/git version
+2026-06-12T07:42:35.5916934Z git version 2.54.0
+2026-06-12T07:42:35.5959448Z ##[endgroup]
+2026-06-12T07:42:35.5987711Z Temporarily overriding HOME='/home/runner/work/_temp/80d7e9ff-59f2-495f-acac-1850abc022ac' before making global git config changes
+2026-06-12T07:42:35.5995713Z Adding repository directory to the temporary git global config as a safe directory
+2026-06-12T07:42:35.5998619Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Software-Engineering_Lab3/Software-Engineering_Lab3
+2026-06-12T07:42:35.6073643Z Deleting the contents of '/home/runner/work/Software-Engineering_Lab3/Software-Engineering_Lab3'
+2026-06-12T07:42:35.6077207Z ##[group]Initializing the repository
+2026-06-12T07:42:35.6084002Z [command]/usr/bin/git init /home/runner/work/Software-Engineering_Lab3/Software-Engineering_Lab3
+2026-06-12T07:42:35.6172225Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-06-12T07:42:35.6175386Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-06-12T07:42:35.6178663Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-06-12T07:42:35.6180410Z hint: call:
+2026-06-12T07:42:35.6181330Z hint:
+2026-06-12T07:42:35.6182982Z hint: 	git config --global init.defaultBranch <name>
+2026-06-12T07:42:35.6184437Z hint:
+2026-06-12T07:42:35.6185777Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-06-12T07:42:35.6187815Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-06-12T07:42:35.6189611Z hint:
+2026-06-12T07:42:35.6190708Z hint: 	git branch -m <name>
+2026-06-12T07:42:35.6192120Z hint:
+2026-06-12T07:42:35.6194055Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-06-12T07:42:35.6196744Z Initialized empty Git repository in /home/runner/work/Software-Engineering_Lab3/Software-Engineering_Lab3/.git/
+2026-06-12T07:42:35.6202332Z [command]/usr/bin/git remote add origin https://github.com/Instuel/Software-Engineering_Lab3
+2026-06-12T07:42:35.6246350Z ##[endgroup]
+2026-06-12T07:42:35.6248111Z ##[group]Disabling automatic garbage collection
+2026-06-12T07:42:35.6249678Z [command]/usr/bin/git config --local gc.auto 0
+2026-06-12T07:42:35.6286090Z ##[endgroup]
+2026-06-12T07:42:35.6287746Z ##[group]Setting up auth
+2026-06-12T07:42:35.6296690Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-06-12T07:42:35.6338358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-06-12T07:42:35.6672328Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-06-12T07:42:35.6705261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-06-12T07:42:35.6924856Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-06-12T07:42:35.6965686Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-06-12T07:42:35.7237085Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-06-12T07:42:35.7241438Z ##[endgroup]
+2026-06-12T07:42:35.7244627Z ##[group]Fetching the repository
+2026-06-12T07:42:35.7252561Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +235372f0fd2bf64d04e7d9a1a3c5d244829c0360:refs/remotes/origin/main
+2026-06-12T07:42:35.9973259Z From https://github.com/Instuel/Software-Engineering_Lab3
+2026-06-12T07:42:35.9976739Z  * [new ref]         235372f0fd2bf64d04e7d9a1a3c5d244829c0360 -> origin/main
+2026-06-12T07:42:36.0014618Z ##[endgroup]
+2026-06-12T07:42:36.0017086Z ##[group]Determining the checkout info
+2026-06-12T07:42:36.0019983Z ##[endgroup]
+2026-06-12T07:42:36.0021639Z [command]/usr/bin/git sparse-checkout disable
+2026-06-12T07:42:36.0075300Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-06-12T07:42:36.0122580Z ##[group]Checking out the ref
+2026-06-12T07:42:36.0125820Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-06-12T07:42:36.0260426Z Switched to a new branch 'main'
+2026-06-12T07:42:36.0266553Z branch 'main' set up to track 'origin/main'.
+2026-06-12T07:42:36.0276670Z ##[endgroup]
+2026-06-12T07:42:36.0319969Z [command]/usr/bin/git log -1 --format=%H
+2026-06-12T07:42:36.0343026Z 235372f0fd2bf64d04e7d9a1a3c5d244829c0360
+2026-06-12T07:42:36.0566508Z ##[group]Run IMAGE_PREFIX=$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')
+2026-06-12T07:42:36.0568675Z [36;1mIMAGE_PREFIX=$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')[0m
+2026-06-12T07:42:36.0570435Z [36;1mecho "prefix=${IMAGE_PREFIX}" >> "$GITHUB_OUTPUT"[0m
+2026-06-12T07:42:36.0743772Z shell: /usr/bin/bash -e {0}
+2026-06-12T07:42:36.0744778Z env:
+2026-06-12T07:42:36.0745546Z   REGISTRY: ghcr.io
+2026-06-12T07:42:36.0746427Z   PYTHON_VERSION: 3.12
+2026-06-12T07:42:36.0747334Z   NODE_VERSION: 20
+2026-06-12T07:42:36.0748178Z ##[endgroup]
+2026-06-12T07:42:36.0991026Z ##[group]Run docker/login-action@v3
+2026-06-12T07:42:36.0992521Z with:
+2026-06-12T07:42:36.0993335Z   registry: ghcr.io
+2026-06-12T07:42:36.0994214Z   username: Instuel
+2026-06-12T07:42:36.1004630Z   password: ***
+2026-06-12T07:42:36.1005511Z   logout: true
+2026-06-12T07:42:36.1006332Z env:
+2026-06-12T07:42:36.1007112Z   REGISTRY: ghcr.io
+2026-06-12T07:42:36.1008007Z   PYTHON_VERSION: 3.12
+2026-06-12T07:42:36.1008938Z   NODE_VERSION: 20
+2026-06-12T07:42:36.1009779Z ##[endgroup]
+2026-06-12T07:42:36.4206198Z Logging into ghcr.io...
+2026-06-12T07:42:36.8021322Z Login Succeeded!
+2026-06-12T07:42:36.8389151Z ##[group]Run docker/build-push-action@v5
+2026-06-12T07:42:36.8390278Z with:
+2026-06-12T07:42:36.8391107Z   context: ./services/reservation
+2026-06-12T07:42:36.8392541Z   push: true
+2026-06-12T07:42:36.8394898Z   tags: ghcr.io/instuel/software-engineering_lab3/reservation:235372f0fd2bf64d04e7d9a1a3c5d244829c0360
+ghcr.io/instuel/software-engineering_lab3/reservation:latest
+
+2026-06-12T07:42:36.8397466Z   cache-from: type=gha
+2026-06-12T07:42:36.8398374Z   cache-to: type=gha,mode=max
+2026-06-12T07:42:36.8399311Z   load: false
+2026-06-12T07:42:36.8400098Z   no-cache: false
+2026-06-12T07:42:36.8400906Z   pull: false
+2026-06-12T07:42:36.8411050Z   github-token: ***
+2026-06-12T07:42:36.8412007Z env:
+2026-06-12T07:42:36.8412764Z   REGISTRY: ghcr.io
+2026-06-12T07:42:36.8413611Z   PYTHON_VERSION: 3.12
+2026-06-12T07:42:36.8414517Z   NODE_VERSION: 20
+2026-06-12T07:42:36.8415337Z ##[endgroup]
+2026-06-12T07:42:37.0811396Z ##[group]GitHub Actions runtime token ACs
+2026-06-12T07:42:37.0823340Z refs/heads/main: read/write
+2026-06-12T07:42:37.0826498Z ##[endgroup]
+2026-06-12T07:42:37.0828921Z ##[group]Docker info
+2026-06-12T07:42:37.0868162Z [command]/usr/bin/docker version
+2026-06-12T07:42:37.1071272Z Client: Docker Engine - Community
+2026-06-12T07:42:37.1082967Z  Version:           28.0.4
+2026-06-12T07:42:37.1084993Z  API version:       1.48
+2026-06-12T07:42:37.1086496Z  Go version:        go1.23.7
+2026-06-12T07:42:37.1087475Z  Git commit:        b8034c0
+2026-06-12T07:42:37.1088457Z  Built:             Tue Mar 25 15:07:16 2025
+2026-06-12T07:42:37.1089557Z  OS/Arch:           linux/amd64
+2026-06-12T07:42:37.1090518Z  Context:           default
+2026-06-12T07:42:37.1091086Z 
+2026-06-12T07:42:37.1091497Z Server: Docker Engine - Community
+2026-06-12T07:42:37.1092730Z  Engine:
+2026-06-12T07:42:37.1093512Z   Version:          28.0.4
+2026-06-12T07:42:37.1094552Z   API version:      1.48 (minimum version 1.24)
+2026-06-12T07:42:37.1095705Z   Go version:       go1.23.7
+2026-06-12T07:42:37.1096676Z   Git commit:       6430e49
+2026-06-12T07:42:37.1097643Z   Built:            Tue Mar 25 15:07:16 2025
+2026-06-12T07:42:37.1098732Z   OS/Arch:          linux/amd64
+2026-06-12T07:42:37.1099710Z   Experimental:     false
+2026-06-12T07:42:37.1100600Z  containerd:
+2026-06-12T07:42:37.1101392Z   Version:          v2.2.4
+2026-06-12T07:42:37.1102727Z   GitCommit:        193637f7ee8ae5f5aa5248f49e7baa3e6164966e
+2026-06-12T07:42:37.1103912Z  runc:
+2026-06-12T07:42:37.1104663Z   Version:          1.3.5
+2026-06-12T07:42:37.1105582Z   GitCommit:        v1.3.5-0-g488fc13e
+2026-06-12T07:42:37.1106589Z  docker-init:
+2026-06-12T07:42:37.1107939Z   Version:          0.19.0
+2026-06-12T07:42:37.1109071Z   GitCommit:        de40ad0
+2026-06-12T07:42:37.1121587Z [command]/usr/bin/docker info
+2026-06-12T07:42:38.3709916Z Client: Docker Engine - Community
+2026-06-12T07:42:38.3710862Z  Version:    28.0.4
+2026-06-12T07:42:38.3711241Z  Context:    default
+2026-06-12T07:42:38.3711496Z  Debug Mode: false
+2026-06-12T07:42:38.3712034Z  Plugins:
+2026-06-12T07:42:38.3712333Z   buildx: Docker Buildx (Docker Inc.)
+2026-06-12T07:42:38.3712617Z     Version:  v0.34.1
+2026-06-12T07:42:38.3712955Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-06-12T07:42:38.3713325Z   compose: Docker Compose (Docker Inc.)
+2026-06-12T07:42:38.3713597Z     Version:  v2.38.2
+2026-06-12T07:42:38.3713897Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-06-12T07:42:38.3714172Z 
+2026-06-12T07:42:38.3714266Z Server:
+2026-06-12T07:42:38.3714461Z  Containers: 0
+2026-06-12T07:42:38.3714685Z   Running: 0
+2026-06-12T07:42:38.3715015Z   Paused: 0
+2026-06-12T07:42:38.3715213Z   Stopped: 0
+2026-06-12T07:42:38.3715411Z  Images: 6
+2026-06-12T07:42:38.3715615Z  Server Version: 28.0.4
+2026-06-12T07:42:38.3715857Z  Storage Driver: overlay2
+2026-06-12T07:42:38.3716102Z   Backing Filesystem: extfs
+2026-06-12T07:42:38.3716354Z   Supports d_type: true
+2026-06-12T07:42:38.3716587Z   Using metacopy: false
+2026-06-12T07:42:38.3716828Z   Native Overlay Diff: false
+2026-06-12T07:42:38.3717303Z   userxattr: false
+2026-06-12T07:42:38.3717546Z  Logging Driver: json-file
+2026-06-12T07:42:38.3718253Z  Cgroup Driver: systemd
+2026-06-12T07:42:38.3718842Z  Cgroup Version: 2
+2026-06-12T07:42:38.3719354Z  Plugins:
+2026-06-12T07:42:38.3730636Z   Volume: local
+2026-06-12T07:42:38.3731408Z   Network: bridge host ipvlan macvlan null overlay
+2026-06-12T07:42:38.3732477Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-06-12T07:42:38.3733176Z  Swarm: inactive
+2026-06-12T07:42:38.3733599Z  Runtimes: io.containerd.runc.v2 runc
+2026-06-12T07:42:38.3734100Z  Default Runtime: runc
+2026-06-12T07:42:38.3734520Z  Init Binary: docker-init
+2026-06-12T07:42:38.3735093Z  containerd version: 193637f7ee8ae5f5aa5248f49e7baa3e6164966e
+2026-06-12T07:42:38.3735733Z  runc version: v1.3.5-0-g488fc13e
+2026-06-12T07:42:38.3736226Z  init version: de40ad0
+2026-06-12T07:42:38.3736621Z  Security Options:
+2026-06-12T07:42:38.3736999Z   apparmor
+2026-06-12T07:42:38.3737342Z   seccomp
+2026-06-12T07:42:38.3737704Z    Profile: builtin
+2026-06-12T07:42:38.3738076Z   cgroupns
+2026-06-12T07:42:38.3738441Z  Kernel Version: 6.17.0-1018-azure
+2026-06-12T07:42:38.3738938Z  Operating System: Ubuntu 24.04.4 LTS
+2026-06-12T07:42:38.3739413Z  OSType: linux
+2026-06-12T07:42:38.3739798Z  Architecture: x86_64
+2026-06-12T07:42:38.3740193Z  CPUs: 4
+2026-06-12T07:42:38.3740540Z  Total Memory: 15.61GiB
+2026-06-12T07:42:38.3740952Z  Name: runnervm1li68
+2026-06-12T07:42:38.3741382Z  ID: 9eac8dfe-87b8-4fbb-b95c-78918ab76978
+2026-06-12T07:42:38.3742219Z  Docker Root Dir: /var/lib/docker
+2026-06-12T07:42:38.3742725Z  Debug Mode: false
+2026-06-12T07:42:38.3743154Z  Username: githubactions
+2026-06-12T07:42:38.3743575Z  Experimental: false
+2026-06-12T07:42:38.3743973Z  Insecure Registries:
+2026-06-12T07:42:38.3748484Z   ::1/128
+2026-06-12T07:42:38.3748873Z   127.0.0.0/8
+2026-06-12T07:42:38.3749258Z  Live Restore Enabled: false
+2026-06-12T07:42:38.3749567Z 
+2026-06-12T07:42:38.3750203Z ##[endgroup]
+2026-06-12T07:42:38.3750878Z ##[group]Proxy configuration
+2026-06-12T07:42:38.3751344Z No proxy configuration found
+2026-06-12T07:42:38.3752436Z ##[endgroup]
+2026-06-12T07:42:38.5094465Z ##[group]Buildx version
+2026-06-12T07:42:38.5124620Z [command]/usr/bin/docker buildx version
+2026-06-12T07:42:38.5995432Z github.com/docker/buildx v0.34.1 e0b0e77d18d3379bc1e0d55f3b37de288d36fe47
+2026-06-12T07:42:38.6026658Z ##[endgroup]
+2026-06-12T07:42:38.6027216Z ##[group]Builder info
+2026-06-12T07:42:38.7285510Z {
+2026-06-12T07:42:38.7285935Z   "nodes": [
+2026-06-12T07:42:38.7286348Z     {
+2026-06-12T07:42:38.7286691Z       "name": "default",
+2026-06-12T07:42:38.7287126Z       "endpoint": "default",
+2026-06-12T07:42:38.7287595Z       "status": "running",
+2026-06-12T07:42:38.7288023Z       "buildkit": "v0.20.2",
+2026-06-12T07:42:38.7288632Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+2026-06-12T07:42:38.7289666Z       "features": {
+2026-06-12T07:42:38.7290224Z         "Automatically load images to the Docker Engine image store": true,
+2026-06-12T07:42:38.7290911Z         "Cache export": true,
+2026-06-12T07:42:38.7291354Z         "Direct push": true,
+2026-06-12T07:42:38.7292064Z         "Docker exporter": true,
+2026-06-12T07:42:38.7292541Z         "Multi-platform build": true,
+2026-06-12T07:42:38.7293035Z         "OCI exporter": true
+2026-06-12T07:42:38.7293451Z       },
+2026-06-12T07:42:38.7293768Z       "labels": {
+2026-06-12T07:42:38.7294375Z         "org.mobyproject.buildkit.worker.moby.host-gateway-ip": "172.17.0.1"
+2026-06-12T07:42:38.7295040Z       }
+2026-06-12T07:42:38.7295347Z     }
+2026-06-12T07:42:38.7295658Z   ],
+2026-06-12T07:42:38.7295980Z   "name": "default",
+2026-06-12T07:42:38.7296357Z   "driver": "docker"
+2026-06-12T07:42:38.7296720Z }
+2026-06-12T07:42:38.7297523Z ##[endgroup]
+2026-06-12T07:42:38.8688768Z [command]/usr/bin/docker buildx build --cache-from type=gha --cache-to type=gha,mode=max --iidfile /home/runner/work/_temp/docker-actions-toolkit-NKv4As/build-iidfile-be9e749243.txt --tag ghcr.io/instuel/software-engineering_lab3/reservation:235372f0fd2bf64d04e7d9a1a3c5d244829c0360 --tag ghcr.io/instuel/software-engineering_lab3/reservation:latest --metadata-file /home/runner/work/_temp/docker-actions-toolkit-NKv4As/build-metadata-1db14765e1.json --push ./services/reservation
+2026-06-12T07:42:39.0080204Z ERROR: failed to build: Cache export is not supported for the docker driver.
+2026-06-12T07:42:39.0080980Z Switch to a different driver, or turn on the containerd image store, and try again.
+2026-06-12T07:42:39.0081999Z Learn more at https://docs.docker.com/go/build-cache-backends/
+2026-06-12T07:42:39.0156064Z ##[error]buildx failed with: Learn more at https://docs.docker.com/go/build-cache-backends/
+2026-06-12T07:42:39.0385314Z Post job cleanup.
+2026-06-12T07:42:39.2606766Z ##[group]Removing temp folder /home/runner/work/_temp/docker-actions-toolkit-NKv4As
+2026-06-12T07:42:39.2616292Z ##[endgroup]
+2026-06-12T07:42:39.2617040Z ##[group]Post cache
+2026-06-12T07:42:39.2618251Z State not set
+2026-06-12T07:42:39.2619138Z ##[endgroup]
+2026-06-12T07:42:39.2739056Z Post job cleanup.
+2026-06-12T07:42:39.5819487Z ##[group]Logout from ghcr.io
+2026-06-12T07:42:39.5891244Z [command]/usr/bin/docker logout ghcr.io
+2026-06-12T07:42:39.6044613Z Removing login credentials for ghcr.io
+2026-06-12T07:42:39.6073208Z ##[endgroup]
+2026-06-12T07:42:39.6074058Z ##[group]Post cache
+2026-06-12T07:42:39.6075081Z State not set
+2026-06-12T07:42:39.6075937Z ##[endgroup]
+2026-06-12T07:42:39.6229919Z Post job cleanup.
+2026-06-12T07:42:39.7212472Z [command]/usr/bin/git version
+2026-06-12T07:42:39.7253898Z git version 2.54.0
+2026-06-12T07:42:39.7298948Z Temporarily overriding HOME='/home/runner/work/_temp/3392a029-9151-4e9a-9703-f64126856569' before making global git config changes
+2026-06-12T07:42:39.7300267Z Adding repository directory to the temporary git global config as a safe directory
+2026-06-12T07:42:39.7305983Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Software-Engineering_Lab3/Software-Engineering_Lab3
+2026-06-12T07:42:39.7347350Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-06-12T07:42:39.7379568Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-06-12T07:42:39.7600053Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-06-12T07:42:39.7623281Z http.https://github.com/.extraheader
+2026-06-12T07:42:39.7635281Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-06-12T07:42:39.7664651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-06-12T07:42:39.7880789Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-06-12T07:42:39.7910829Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-06-12T07:42:39.8239258Z Cleaning up orphan processes
+2026-06-12T07:42:39.8399419Z ##[warning]Node.js 20 actions are deprecated. The following actions are running on Node.js 20 and may not work as expected: actions/checkout@v4, docker/build-push-action@v5, docker/login-action@v3. Actions will be forced to run with Node.js 24 by default starting June 16th, 2026. Node.js 20 will be removed from the runner on September 16th, 2026. Please check if updated versions of these actions are available that support Node.js 24. To opt into Node.js 24 now, set the FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true environment variable on the runner or in your workflow file. Once Node.js 24 becomes the default, you can temporarily opt out by setting ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

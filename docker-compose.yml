@@ -1,0 +1,154 @@
+name: lab3-nekocafe
+
+services:
+  # ── 预约服务 (BC-2) ────────────────────────────────────
+  reservation:
+    build:
+      context: ./services/reservation
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      - PORT=8080
+      - DB_HOST=postgres-reservation
+      - DB_PORT=5432
+      - DB_NAME=nekocafe_reserve
+      - DB_USER=nekocafe
+      - DB_PASSWORD=nekocafe_dev
+      - REDIS_URL=redis://redis:6379/0
+      - RABBITMQ_URL=amqp://nekocafe:nekocafe_dev@rabbitmq:5672/
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - DEPLOYMENT_ENV=dev
+    depends_on:
+      postgres-reservation:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - nekocafe-net
+
+  # ── 会员营销服务 (BC-7) ────────────────────────────────
+  member:
+    build:
+      context: ./services/member
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8080"
+    environment:
+      - PORT=8080
+      - DB_HOST=postgres-member
+      - DB_PORT=5432
+      - DB_NAME=nekocafe_market
+      - DB_USER=nekocafe
+      - DB_PASSWORD=nekocafe_dev
+      - REDIS_URL=redis://redis:6379/1
+      - RABBITMQ_URL=amqp://nekocafe:nekocafe_dev@rabbitmq:5672/
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - DEPLOYMENT_ENV=dev
+    depends_on:
+      postgres-member:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "const http = require('http'); http.get('http://localhost:8080/health', (r) => { process.exit(r.statusCode === 200 ? 0 : 1); }).on('error', () => process.exit(1));"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - nekocafe-net
+
+  # ── PostgreSQL: 预约服务独立数据库 ─────────────────────
+  postgres-reservation:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: nekocafe_reserve
+      POSTGRES_USER: nekocafe
+      POSTGRES_PASSWORD: nekocafe_dev
+    volumes:
+      - pg-reservation-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nekocafe -d nekocafe_reserve"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nekocafe-net
+
+  # ── PostgreSQL: 会员服务独立数据库 ─────────────────────
+  postgres-member:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: nekocafe_market
+      POSTGRES_USER: nekocafe
+      POSTGRES_PASSWORD: nekocafe_dev
+    volumes:
+      - pg-member-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nekocafe -d nekocafe_market"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nekocafe-net
+
+  # ── Redis ──────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nekocafe-net
+
+  # ── RabbitMQ ───────────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: nekocafe
+      RABBITMQ_DEFAULT_PASS: nekocafe_dev
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_running"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    networks:
+      - nekocafe-net
+
+volumes:
+  pg-reservation-data:
+  pg-member-data:
+  redis-data:
+  rabbitmq-data:
+
+networks:
+  nekocafe-net:
+    driver: bridge

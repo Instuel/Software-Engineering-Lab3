@@ -1,0 +1,34 @@
+{{- range $serviceName := list "reservation" "member" -}}
+{{- $svc := index $.Values $serviceName -}}
+{{- if $svc.ingress.enabled -}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nekocafe-{{ $serviceName }}
+  namespace: {{ $.Values.global.env }}
+  labels:
+    app: nekocafe-{{ $serviceName }}
+    env: {{ $.Values.global.env }}
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  {{- if $svc.ingress.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ $svc.ingress.host }}
+      secretName: {{ $svc.ingress.tls.secretName }}
+  {{- end }}
+  rules:
+    - host: {{ $svc.ingress.host }}
+      http:
+        paths:
+          - path: /{{ if eq $serviceName "reservation" }}v1/reservations{{ else }}v1/members{{ end }}
+            pathType: Prefix
+            backend:
+              service:
+                name: nekocafe-{{ $serviceName }}
+                port:
+                  number: {{ $svc.service.port }}
+{{- end -}}
+{{ end }}

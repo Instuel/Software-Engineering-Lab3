@@ -1,0 +1,20 @@
+{{- range $serviceName := list "reservation" "member" -}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nekocafe-{{ $serviceName }}
+  namespace: {{ $.Values.global.env }}
+  labels:
+    app: nekocafe-{{ $serviceName }}
+    env: {{ $.Values.global.env }}
+spec:
+  type: {{ index $.Values $serviceName "service" "type" }}
+  ports:
+    - port: {{ index $.Values $serviceName "service" "port" }}
+      targetPort: 8080
+      protocol: TCP
+      name: http
+  selector:
+    app: nekocafe-{{ $serviceName }}
+{{ end }}

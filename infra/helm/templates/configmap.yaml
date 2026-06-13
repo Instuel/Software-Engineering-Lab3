@@ -1,0 +1,20 @@
+{{- range $serviceName := list "reservation" "member" -}}
+{{- $svc := index $.Values $serviceName -}}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nekocafe-{{ $serviceName }}-config
+  namespace: {{ $.Values.global.env }}
+  labels:
+    app: nekocafe-{{ $serviceName }}
+    env: {{ $.Values.global.env }}
+data:
+  DB_HOST: {{ $svc.db.host | quote }}
+  DB_PORT: {{ $svc.db.port | quote }}
+  DB_NAME: {{ $svc.db.name | quote }}
+  DB_USER: {{ $svc.db.user | quote }}
+  REDIS_URL: {{ $svc.redis.url | quote }}
+  RABBITMQ_URL: {{ $svc.rabbitmq.url | quote }}
+  LOG_LEVEL: {{ $svc.logLevel | default "INFO" | quote }}
+{{ end }}

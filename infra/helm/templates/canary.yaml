@@ -1,0 +1,24 @@
+{{- if .Values.canary.enabled -}}
+{{- range $serviceName := list "reservation" "member" -}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nekocafe-{{ $serviceName }}-canary
+  namespace: {{ $.Values.global.env }}
+  annotations:
+    nginx.ingress.kubernetes.io/canary: "true"
+    nginx.ingress.kubernetes.io/canary-weight: {{ $.Values.canary.weight | quote }}
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nekocafe-{{ $serviceName }}-canary
+                port:
+                  number: 8080
+{{ end }}
+{{- end }}

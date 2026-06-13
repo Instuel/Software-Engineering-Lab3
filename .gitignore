@@ -1,0 +1,27 @@
+# Node / frontend deps
+node_modules/
+
+# Python envs / caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Test / coverage outputs
+coverage/
+.coverage
+htmlcov/
+
+# Local package manager cache
+.npm-cache/
+
+# Local render / generated artifacts
+infra/helm/rendered-dev.yaml
+run-logs/
+logs/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+

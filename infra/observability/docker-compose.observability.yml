@@ -1,0 +1,106 @@
+# ── NekoCafé 可观测性栈 ─────────────────────────────────────
+# 使用方式：docker compose -f docker-compose.observability.yml up -d
+# 依赖主 docker-compose.yml 中的服务网络
+
+version: "3.9"
+
+networks:
+  nekocafe-net:
+    external: true
+    name: lab3-nekocafe_nekocafe-net
+
+services:
+  # ── OpenTelemetry Collector ──────────────────────────────
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.96.0
+    container_name: nekocafe-otel-collector
+    command: ["--config=/etc/otelcol/config.yml"]
+    volumes:
+      - ./otel-collector/otel-collector-config.yml:/etc/otelcol/config.yml:ro
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+      - "8889:8889"   # Prometheus exporter
+    networks:
+      - nekocafe-net
+    restart: unless-stopped
+
+  # ── Prometheus ───────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: nekocafe-prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - nekocafe-net
+    restart: unless-stopped
+
+  # ── Grafana ──────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:10.4.1
+    container_name: nekocafe-grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=nekocafe-admin
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - nekocafe-net
+    depends_on:
+      - prometheus
+      - loki
+      - tempo
+    restart: unless-stopped
+
+  # ── Loki ─────────────────────────────────────────────────
+  loki:
+    image: grafana/loki:2.9.6
+    container_name: nekocafe-loki
+    volumes:
+      - ./loki/loki-config.yml:/etc/loki/config.yml:ro
+      - loki-data:/loki
+    ports:
+      - "3100:3100"
+    networks:
+      - nekocafe-net
+    restart: unless-stopped
+
+  # ── Tempo ────────────────────────────────────────────────
+  tempo:
+    image: grafana/tempo:2.4.1
+    container_name: nekocafe-tempo
+    command: ["-config.file=/etc/tempo/config.yml"]
+    volumes:
+      - ./tempo/tempo-config.yml:/etc/tempo/config.yml:ro
+      - tempo-data:/var/tempo
+    ports:
+      - "3200:3200"   # Tempo HTTP
+      - "4317"        # OTLP gRPC (internal)
+    networks:
+      - nekocafe-net
+    restart: unless-stopped
+
+  # ── Alertmanager ─────────────────────────────────────────
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: nekocafe-alertmanager
+    ports:
+      - "9093:9093"
+    networks:
+      - nekocafe-net
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
+  loki-data:
+  tempo-data:

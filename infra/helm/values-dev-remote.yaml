@@ -1,0 +1,48 @@
+global:
+  env: dev
+
+reservation:
+  replicaCount: 1
+  logLevel: DEBUG
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+  ingress:
+    enabled: false
+  hpa:
+    enabled: false
+  pdb:
+    enabled: false
+
+member:
+  replicaCount: 1
+  logLevel: DEBUG
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+  ingress:
+    enabled: false
+  hpa:
+    enabled: false
+  pdb:
+    enabled: false
+
+serviceMonitor:
+  enabled: false
+
+postgresql:
+  enabled: true
+
+redis:
+  enabled: true
+
+rabbitmq:
+  enabled: true

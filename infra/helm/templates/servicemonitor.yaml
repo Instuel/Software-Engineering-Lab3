@@ -1,0 +1,27 @@
+{{- if .Values.serviceMonitor.enabled -}}
+{{- range $serviceName := list "reservation" "member" -}}
+{{- $svc := index $.Values $serviceName -}}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nekocafe-{{ $serviceName }}
+  namespace: {{ $.Values.global.env }}
+  labels:
+    app: nekocafe-{{ $serviceName }}
+    env: {{ $.Values.global.env }}
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: nekocafe-{{ $serviceName }}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
+  namespaceSelector:
+    matchNames:
+      - {{ $.Values.global.env }}
+{{ end }}
+{{- end }}

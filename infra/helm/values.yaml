@@ -1,0 +1,154 @@
+global:
+  env: dev
+  registry: ghcr.io/nekocafe
+  tag: latest
+  imagePullSecrets: []
+  jwtSecret: change-me-in-prod
+
+serviceMonitor:
+  enabled: false
+
+reservation:
+  image:
+    repository: nekocafe/reservation
+    tag: ""
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  logLevel: INFO
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  service:
+    type: ClusterIP
+    port: 8080
+  ingress:
+    enabled: false
+    host: ""
+    tls:
+      enabled: false
+      secretName: ""
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: 8080
+    initialDelaySeconds: 15
+    periodSeconds: 30
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: 8080
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  db:
+    host: postgres-reservation
+    port: "5432"
+    name: nekocafe_reserve
+    user: nekocafe
+    password: nekocafe_dev
+    passwordSecret: ""
+  redis:
+    url: redis://redis:6379/0
+  rabbitmq:
+    url: amqp://nekocafe:nekocafe_dev@rabbitmq:5672/
+  hpa:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 5
+    targetCPUUtilization: 70
+    targetMemoryUtilization: 80
+  pdb:
+    enabled: false
+    minAvailable: 1
+
+member:
+  image:
+    repository: nekocafe/member
+    tag: ""
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  logLevel: INFO
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  service:
+    type: ClusterIP
+    port: 8080
+  ingress:
+    enabled: false
+    host: ""
+    tls:
+      enabled: false
+      secretName: ""
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: 8080
+    initialDelaySeconds: 15
+    periodSeconds: 30
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: 8080
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  db:
+    host: postgres-member
+    port: "5432"
+    name: nekocafe_market
+    user: nekocafe
+    password: nekocafe_dev
+    passwordSecret: ""
+  redis:
+    url: redis://redis:6379/1
+  rabbitmq:
+    url: amqp://nekocafe:nekocafe_dev@rabbitmq:5672/
+  hpa:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 5
+    targetCPUUtilization: 70
+    targetMemoryUtilization: 80
+  pdb:
+    enabled: false
+    minAvailable: 1
+
+canary:
+  enabled: false
+  weight: 5
+
+# 依赖中间件（开发环境使用 Helm 内置，生产环境使用外部托管服务）
+postgresql:
+  enabled: true
+  auth:
+    username: nekocafe
+    password: nekocafe_dev
+  primary:
+    persistence:
+      enabled: true
+      size: 1Gi
+
+redis:
+  enabled: true
+  auth:
+    enabled: false
+  master:
+    persistence:
+      enabled: true
+      size: 1Gi
+
+rabbitmq:
+  enabled: true
+  auth:
+    username: nekocafe
+    password: nekocafe_dev
+  persistence:
+    enabled: true
+    size: 1Gi

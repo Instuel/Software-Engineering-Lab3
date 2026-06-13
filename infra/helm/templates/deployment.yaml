@@ -1,0 +1,68 @@
+{{- range $serviceName := list "reservation" "member" -}}
+{{- $svc := index $.Values $serviceName -}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nekocafe-{{ $serviceName }}
+  namespace: {{ $.Values.global.env }}
+  labels:
+    app: nekocafe-{{ $serviceName }}
+    env: {{ $.Values.global.env }}
+    version: {{ $svc.image.tag | default $.Values.global.tag | quote }}
+spec:
+  replicas: {{ $svc.replicaCount }}
+  selector:
+    matchLabels:
+      app: nekocafe-{{ $serviceName }}
+  template:
+    metadata:
+      labels:
+        app: nekocafe-{{ $serviceName }}
+        env: {{ $.Values.global.env }}
+        version: {{ $svc.image.tag | default $.Values.global.tag | quote }}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") $ | sha256sum }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") $ | sha256sum }}
+    spec:
+      {{- with $.Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: {{ $serviceName }}
+          image: {{- if $.Values.global.registry }} "{{ $.Values.global.registry }}/{{ $svc.image.repository }}:{{ $svc.image.tag | default $.Values.global.tag }}" {{- else }} "{{ $svc.image.repository }}:{{ $svc.image.tag | default $.Values.global.tag }}" {{- end }}
+          imagePullPolicy: {{ $svc.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: nekocafe-{{ $serviceName }}-config
+            - secretRef:
+                name: nekocafe-{{ $serviceName }}-secret
+          env:
+            - name: PORT
+              value: "8080"
+          resources:
+            {{- toYaml $svc.resources | nindent 12 }}
+          livenessProbe:
+            {{- toYaml $svc.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml $svc.readinessProbe | nindent 12 }}
+          volumeMounts:
+            - name: logs
+              mountPath: /app/logs
+      volumes:
+        - name: logs
+          emptyDir: {}
+      terminationGracePeriodSeconds: 30
+{{ end }}

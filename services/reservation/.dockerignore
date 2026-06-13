@@ -1,0 +1,11 @@
+# Docker 忽略文件 - 预约服务
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+tests
+requirements-dev.txt
+pytest.ini
+.git
+.gitignore
+.editorconfig

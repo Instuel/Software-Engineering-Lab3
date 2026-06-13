@@ -1,0 +1,8 @@
+apiVersion: v2
+name: nekocafe
+description: NekoCafé 猫咪主题餐饮预约平台 Helm Chart
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: nekocafe-team

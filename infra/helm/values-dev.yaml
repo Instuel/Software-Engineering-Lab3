@@ -1,0 +1,60 @@
+global:
+  env: dev
+  registry: ""
+
+reservation:
+  image:
+    repository: lab3-nekocafe-reservation
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  logLevel: DEBUG
+  db:
+    host: host.docker.internal
+    port: "5432"
+  redis:
+    url: redis://host.docker.internal:6379/0
+  rabbitmq:
+    url: amqp://nekocafe:nekocafe_dev@host.docker.internal:5672/
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+  ingress:
+    enabled: false
+  hpa:
+    enabled: false
+  pdb:
+    enabled: false
+
+member:
+  image:
+    repository: lab3-nekocafe-member
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  logLevel: DEBUG
+  db:
+    host: host.docker.internal
+    port: "5433"
+  redis:
+    url: redis://host.docker.internal:6379/1
+  rabbitmq:
+    url: amqp://nekocafe:nekocafe_dev@host.docker.internal:5672/
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+  ingress:
+    enabled: false
+  hpa:
+    enabled: false
+  pdb:
+    enabled: false
+
+serviceMonitor:
+  enabled: false

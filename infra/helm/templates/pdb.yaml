@@ -1,0 +1,19 @@
+{{- range $serviceName := list "reservation" "member" -}}
+{{- $svc := index $.Values $serviceName -}}
+{{- if $svc.pdb.enabled -}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: nekocafe-{{ $serviceName }}-pdb
+  namespace: {{ $.Values.global.env }}
+  labels:
+    app: nekocafe-{{ $serviceName }}
+    env: {{ $.Values.global.env }}
+spec:
+  selector:
+    matchLabels:
+      app: nekocafe-{{ $serviceName }}
+  minAvailable: {{ $svc.pdb.minAvailable }}
+{{- end -}}
+{{ end }}

@@ -1,0 +1,7 @@
+# Docker 忽略文件 - 会员服务
+node_modules
+tests
+npm-debug.log
+.git
+.gitignore
+.editorconfig

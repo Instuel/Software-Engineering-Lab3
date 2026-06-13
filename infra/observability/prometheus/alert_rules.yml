@@ -1,0 +1,125 @@
+# ── NekoCafé 告警规则 ──────────────────────────────────────
+# 参考 D2-3 ATAM 报告：QAS-01（P95≤500ms）、QAS-02（SLA≥99.9%）
+
+groups:
+  # ── 1. 服务可用性告警 ────────────────────────────────────
+  - name: nekocafe-availability
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: nekocafe-platform
+        annotations:
+          summary: "服务 {{ $labels.job }} 宕机"
+          description: "实例 {{ $labels.instance }} 已停止响应超过 1 分钟"
+
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_server_request_duration_seconds_count{status_code=~"5.."}[5m])) by (service)
+            /
+            sum(rate(http_server_request_duration_seconds_count[5m])) by (service)
+          ) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+          team: nekocafe-platform
+        annotations:
+          summary: "{{ $labels.service }} 错误率超过 1%"
+          description: "5xx 错误率 = {{ $value | humanizePercentage }}，已持续 2 分钟"
+
+      - alert: PodCrashLooping
+        expr: rate(kube_pod_container_status_restarts_total[15m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          team: nekocafe-platform
+        annotations:
+          summary: "Pod {{ $labels.pod }} 频繁重启"
+          description: "15 分钟内重启 {{ $value }} 次"
+
+  # ── 2. 延迟告警（QAS-01: P95≤500ms） ────────────────────
+  - name: nekocafe-latency
+    rules:
+      - alert: HighP95Latency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_server_request_duration_seconds_bucket[5m])) by (service, le)
+          ) > 0.5
+        for: 3m
+        labels:
+          severity: warning
+          team: nekocafe-platform
+        annotations:
+          summary: "{{ $labels.service }} P95 延迟超过 500ms"
+          description: "当前 P95 = {{ $value | humanizeDuration }}，阈值 500ms"
+
+      - alert: HighP99Latency
+        expr: |
+          histogram_quantile(0.99,
+            sum(rate(http_server_request_duration_seconds_bucket[5m])) by (service, le)
+          ) > 1.0
+        for: 3m
+        labels:
+          severity: critical
+          team: nekocafe-platform
+        annotations:
+          summary: "{{ $labels.service }} P99 延迟超过 1s"
+          description: "当前 P99 = {{ $value | humanizeDuration }}，阈值 1s"
+
+  # ── 3. 资源告警（USE 指标） ──────────────────────────────
+  - name: nekocafe-resources
+    rules:
+      - alert: HighCPUUtilization
+        expr: |
+          sum(rate(container_cpu_usage_seconds_total{container=~"reservation|member"}[5m])) by (container)
+          /
+          sum(container_spec_cpu_quota{container=~"reservation|member"} / container_spec_cpu_period{container=~"reservation|member"}) by (container)
+          > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          team: nekocafe-platform
+        annotations:
+          summary: "容器 {{ $labels.container }} CPU 使用率超过 80%"
+          description: "当前 CPU 使用率 = {{ $value | humanizePercentage }}"
+
+      - alert: HighMemoryUtilization
+        expr: |
+          container_memory_working_set_bytes{container=~"reservation|member"}
+          /
+          container_spec_memory_limit_bytes{container=~"reservation|member"}
+          > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          team: nekocafe-platform
+        annotations:
+          summary: "容器 {{ $labels.container }} 内存使用率超过 85%"
+          description: "当前内存使用率 = {{ $value | humanizePercentage }}"
+
+      - alert: PodPending
+        expr: kube_pod_status_phase{phase="Pending"} == 1
+        for: 5m
+        labels:
+          severity: warning
+          team: nekocafe-platform
+        annotations:
+          summary: "Pod {{ $labels.pod }} 处于 Pending 状态"
+          description: "可能资源不足或调度失败"
+
+  # ── 4. 业务指标告警 ──────────────────────────────────────
+  - name: nekocafe-business
+    rules:
+      - alert: LowReservationCreationRate
+        expr: |
+          sum(rate(reservation_created_total[10m])) < 0.1
+        for: 10m
+        labels:
+          severity: info
+          team: nekocafe-business
+        annotations:
+          summary: "预约创建速率异常偏低"
+          description: "近 10 分钟预约创建速率 = {{ $value }}/s"
