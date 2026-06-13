@@ -46,7 +46,7 @@ jobs:
         run: |
           cd services/reservation
           pip install -r requirements.txt -r requirements-dev.txt
-          pytest --tb=short -q
+          PYTHONPATH=. pytest --tb=short -q
 
       - name: Test Member (jest)
         run: |
